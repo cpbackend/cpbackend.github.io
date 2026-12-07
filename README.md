@@ -13,23 +13,28 @@ E:\AI\venv\data\Scripts\python.exe -m http.server 8099 --bind 127.0.0.1
 
 ## 部署
 
-### GitHub Pages
+**已上线：<https://cpbackend.github.io/>**
 
-1. 新建仓库（例如 `data-automation`），把 `site/` 里的文件放到仓库根目录。
-2. Settings → Pages → Source: `Deploy from a branch` → `main` / `root`。
-3. 等 1–2 分钟，访问 `https://你的用户名.github.io/data-automation/`。
+- 仓库：`cpbackend/cpbackend.github.io`（public，user page 所以是根域名）
+- 来源：`main` 分支 / 仓库根目录，legacy 构建，带 `.nojekyll`
+- 发布后 30–90 秒生效，构建状态用
+  `gh api repos/cpbackend/cpbackend.github.io/pages --jq .status` 查（`building` → `built`）
 
-> 本机 `github.com` 不稳定时，用浏览器上传或 Gitee Pages。
+更新：
 
-### Gitee Pages
+```powershell
+cd E:\AI\portfolio\site
+git add -A
+git commit -m "site: 改了什么"
+git push
+```
 
-1. 新建仓库，上传 `site/` 内容。
-2. 服务 → Gitee Pages → 部署（可能需要实名）。
-3. 免费版有时需要手动更新，适合先上线。
+仓库里同时公开了 `DESIGN.md`、`README.md`、`preview.html`。要隐藏设计文档就换托管
+（Cloudflare Pages / Netlify 支持私有源码免费部署）；不要直接把 GitHub 仓库转私有——私有仓库
+用 Pages 需要付费账户。
 
-### Cloudflare Pages / Vercel
-
-把 `site/` 目录拖进去即可；没有构建步骤，输出目录就是根目录。
+备份方案：Gitee Pages（需实名、免费版手动更新）、Cloudflare Pages / Vercel（把 `site/` 目录拖进去
+即可，没有构建步骤，输出目录就是根目录）。
 
 ## 对外信息
 
@@ -98,6 +103,7 @@ site/
 ├─ assets/
 │  ├─ preview.png      完整运行截图（含标题）
 │  └─ terminal.png     终端区域裁剪（首屏用）
+├─ .nojekyll           跳过 Jekyll，静态文件原样发布
 ├─ robots.txt
 └─ README.md
 ```
