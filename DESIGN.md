@@ -487,7 +487,9 @@ Remaining:
 
 1. **Nav CTA and text links disappear ≤560/900px** — acceptable today (contact section is the
    conversion path), but there is no mobile menu.
-2. **No OG image / favicon** — link previews on 闲鱼 / 朋友圈 will be plain.
+2. **Link previews** — `assets/og.png` (1200×630) plus OG/Twitter tags were added on
+   2026-12-07; re-render from `og.html` whenever the headline or price changes. Favicon ships as
+   `favicon.svg` + `favicon-32.png` + `apple-touch-icon.png`, copied from the `.mark` tile.
 3. **Reveal depends on JS** — with JS off everything still renders (the `.js` class is only
    added by script), which is intentional; keep it that way.
 4. **`preview.html` is a manual mirror** — it copies the tokens rather than importing them. If

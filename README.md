@@ -71,7 +71,7 @@ Select-String -Path index.html -Pattern 'cp8886669991|cpbackend/monitor-kit'
 
 里面也记了对比度实测值和修复记录：`--orange` 只用于 24px 以上的大字和装饰，小字统一走
 `--orange-2`（光底 4.79–5.70:1），主按钮底色 `--orange-cta`（白字 4.88:1），键盘焦点环已补。
-剩余已知项：移动端没有菜单、缺 OG 图和 favicon。
+剩余已知项：移动端没有菜单（联系区就是转化路径）。
 
 `preview.html` 是同一套 token 的可视化目录（色板、字号阶梯、按钮、组件、间距、阴影、断点），
 可点击色块复制 hex，右上角可切夜间。它是手工镜像，改 `index.html` 的 `:root` 时要一起改。
@@ -85,6 +85,22 @@ E:\AI\venv\data\Scripts\python.exe demo\run_demo.py
 
 然后重新渲染 `docs/preview.html` 截图（或直接用你自己的终端截图）。
 `assets/terminal.png` 是 `preview.png` 的裁剪版，只保留终端区域，用于首屏。
+
+## OG 图
+
+`og.html` 是 1200×630 的分享卡模板，配色和文案跟主页同一套 token，右侧放的是真实的
+`assets/terminal.png`。改完标题或价格后重新截一张覆盖 `assets/og.png`：
+
+```powershell
+# 用任意无头浏览器，视口 1200×630、DPR 1，截整屏即可
+msedge --headless --disable-gpu --hide-scrollbars --window-size=1200,630 `
+  --screenshot=E:\AI\portfolio\site\assets\og.png `
+  --user-data-dir=E:\AI\tmp\ogprof `
+  file:///E:/AI/portfolio/site/og.html
+```
+
+`index.html` 里的 `og:image` 用的是绝对地址（`https://cpbackend.github.io/assets/og.png`），
+换域名时记得一起改。微信会缓存旧图，改完最好换个文件名或在链接后加参数。
 
 ## 文案原则
 
@@ -102,7 +118,12 @@ site/
 ├─ preview.html        视觉目录（色板/字号/组件，可切夜间）
 ├─ assets/
 │  ├─ preview.png      完整运行截图（含标题）
-│  └─ terminal.png     终端区域裁剪（首屏用）
+│  ├─ terminal.png     终端区域裁剪（首屏用）
+│  └─ og.png           链接预览图 1200×630（由 og.html 渲染）
+├─ og.html             OG 图模板，改文案后重新截 1200×630
+├─ favicon.svg         站点图标（由 .mark 方块复刻）
+├─ favicon-32.png      PNG 兜底 / 老浏览器
+├─ apple-touch-icon.png  iOS 添加到主屏用（180×180）
 ├─ .nojekyll           跳过 Jekyll，静态文件原样发布
 ├─ robots.txt
 └─ README.md
