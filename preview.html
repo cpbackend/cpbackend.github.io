@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视觉目录 · 数据自动化 DESIGN.md</title>
+<meta name="description" content="数据自动化服务主页的视觉目录：色板、字号阶梯、按钮、组件状态、间距、阴影、断点。与 DESIGN.md 一一对应。">
+<script>
+  /* 支持 preview.html?theme=dark，避免首帧闪白 */
+  if (/(^|[?&])theme=dark(&|$)/.test(location.search)) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+</script>
+<style>
+  :root{
+    --paper:#f5f1e8; --paper-2:#efe9dc; --card:#fffdf7;
+    --ink:#12171c; --ink-2:#2a333b; --muted:#5e6a72;
+    --line:#d8d0c0; --line-2:#c8bfad;
+    --teal:#0b6b5c; --teal-2:#0e8573;
+    --orange:#d9552f; --orange-2:#b23f1e; --orange-cta:#c24a26;
+    --dark:#101820; --radius:14px;
+    --sans:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    --mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+
+    --s1:0 10px 24px rgba(18,23,28,.12);
+    --s2:0 20px 44px rgba(18,23,28,.09);
+    --s3:0 28px 60px rgba(18,23,28,.22);
+    --s4:0 24px 50px rgba(0,0,0,.22);
+    --hard:0 5px 0 var(--orange-2);
+    --grid:rgba(18,23,28,.035);
+    --chip-border:rgba(18,23,28,.10);
+  }
+  [data-theme="dark"]{
+    --paper:#0d141a; --paper-2:#0a1015; --card:#151f28;
+    --ink:#e9eef2; --ink-2:#c2ced8; --muted:#94a6b4;
+    --line:#243040; --line-2:#33424f;
+    --teal:#7dd3c4; --teal-2:#5ec4b3;
+    --orange-2:#e8835f;
+    --grid:rgba(255,255,255,.045);
+    --chip-border:rgba(255,255,255,.14);
+    --s1:0 10px 24px rgba(0,0,0,.35);
+    --s2:0 20px 44px rgba(0,0,0,.4);
+    --s3:0 28px 60px rgba(0,0,0,.5);
+    --s4:0 24px 50px rgba(0,0,0,.45);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);background-color:var(--paper);
+    font-family:var(--sans);line-height:1.7;overflow-x:hidden;
+    background-image:
+      radial-gradient(900px 500px at 12% -8%,rgba(11,107,92,.10),transparent 62%),
+      radial-gradient(700px 420px at 98% 8%,rgba(217,85,47,.07),transparent 60%),
+      repeating-linear-gradient(0deg,transparent 0 47px,var(--grid) 47px 48px),
+      repeating-linear-gradient(90deg,transparent 0 47px,var(--grid) 47px 48px);
+  }
+  [data-theme="dark"] body{
+    background-image:
+      radial-gradient(900px 500px at 12% -8%,rgba(125,211,196,.10),transparent 62%),
+      radial-gradient(700px 420px at 98% 8%,rgba(217,85,47,.08),transparent 60%),
+      repeating-linear-gradient(0deg,transparent 0 47px,var(--grid) 47px 48px),
+      repeating-linear-gradient(90deg,transparent 0 47px,var(--grid) 47px 48px);
+  }
+  a{color:inherit}
+  a:focus-visible,summary:focus-visible,button:focus-visible{
+    outline:2px solid var(--teal-2);outline-offset:3px;border-radius:4px;
+  }
+  .dark-band a:focus-visible{outline-color:#7dd3c4}
+  code,.mono{font-family:var(--mono)}
+  .wrap{width:min(1120px,calc(100% - 44px));margin:0 auto}
+
+  /* ---------- topbar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--paper) 86%,transparent);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  @supports not (background:color-mix(in srgb,red 50%,blue)){ .topbar{background:var(--paper)} }
+  .topbar .wrap{display:flex;align-items:center;gap:18px;height:60px}
+  .mark{
+    width:28px;height:28px;border-radius:8px;background:var(--dark);color:#fff;
+    display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:700;
+    box-shadow:3px 3px 0 rgba(11,107,92,.28);flex:none;
+  }
+  [data-theme="dark"] .mark{background:#1d2a35;box-shadow:3px 3px 0 rgba(125,211,196,.25)}
+  .topbar b{font-size:14px;letter-spacing:-.01em;white-space:nowrap}
+  .topbar nav{display:flex;gap:18px;margin-left:auto;font-size:13px;color:var(--ink-2);overflow-x:auto;scrollbar-width:none}
+  .topbar nav::-webkit-scrollbar{display:none}
+  .topbar nav a{text-decoration:none;white-space:nowrap;padding:4px 0;border-bottom:1px solid transparent}
+  .topbar nav a:hover{color:var(--teal);border-color:var(--teal)}
+  .themebtn{
+    flex:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+    font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+    background:transparent;color:var(--ink-2);border:1px solid var(--line-2);
+    border-radius:999px;padding:6px 11px;
+  }
+  .themebtn:hover{border-color:var(--ink);color:var(--ink)}
+
+  /* ---------- shared ---------- */
+  section{padding:66px 0}
+  .head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:28px;flex-wrap:wrap}
+  .num{font-family:var(--mono);font-size:12px;color:var(--orange-2);letter-spacing:.12em}
+  h2{font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.15;letter-spacing:-.035em;margin:6px 0 0;font-weight:800}
+  .head p{margin:0;max-width:34em;font-size:13.5px;color:var(--muted)}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--teal);font-weight:700;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(11,107,92,.13)}
+  .rule{height:1px;background:var(--line);margin:34px 0}
+  .note{font-size:12px;color:var(--muted);font-family:var(--mono)}
+
+  /* ---------- cover ---------- */
+  .cover{padding:64px 0 44px}
+  .cover h1{
+    font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.06;letter-spacing:-.045em;
+    margin:12px 0 18px;font-weight:800;
+  }
+  .cover h1 em{font-style:normal;color:var(--teal);position:relative;white-space:nowrap}
+  .cover h1 em::after{
+    content:"";position:absolute;left:-2px;right:-2px;bottom:4px;height:10px;
+    background:rgba(217,85,47,.22);z-index:-1;transform:rotate(-1.2deg);
+  }
+  .cover .lede{font-size:16.5px;color:var(--ink-2);max-width:34em;margin:0 0 22px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .chips span{
+    font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+    border:1px solid var(--line-2);border-radius:999px;padding:4px 10px;color:var(--ink-2);
+    background:color-mix(in srgb,var(--card) 60%,transparent);
+  }
+  .cover-meta{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .cover-meta div{padding:14px 18px;border-left:1px solid var(--line)}
+  .cover-meta div:first-child{border-left:0;padding-left:0}
+  .cover-meta b{display:block;font-family:var(--mono);font-size:22px;line-height:1.25}
+  .cover-meta span{font-size:12px;color:var(--muted)}
+
+  /* ---------- swatches ---------- */
+  .sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+  .sw{
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);
+    display:flex;flex-direction:column;
+  }
+  .sw-chip{height:76px;border-bottom:1px solid var(--chip-border);position:relative}
+  .sw-meta{padding:10px 12px 12px}
+  .sw-meta code{display:block;font-size:11.5px;color:var(--teal);letter-spacing:-.01em}
+  .sw-meta b{display:block;font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;margin:1px 0 3px}
+  .sw-meta span{display:block;font-size:11.5px;color:var(--muted);line-height:1.5}
+  .sw-meta i{
+    display:inline-block;font-style:normal;font-family:var(--mono);font-size:10px;
+    margin-top:6px;padding:1px 6px;border-radius:4px;
+    border:1px solid var(--line);color:var(--muted);
+  }
+  .sw-meta i.aa{color:var(--teal);border-color:rgba(11,107,92,.3)}
+
+  .alpha{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:16px}
+  .alpha div{
+    border:1px solid var(--line);border-radius:10px;padding:12px;
+    display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;
+    background-color:var(--paper);
+  }
+  .alpha s{width:26px;height:26px;border-radius:6px;border:1px solid var(--chip-border);flex:none;text-decoration:none}
+
+  /* ---------- type ---------- */
+  .type{border-top:1px solid var(--line)}
+  .type-row{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .type-row > .tl{font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.6}
+  .type-row .tl b{display:block;color:var(--ink);font-size:11.5px;letter-spacing:.06em}
+  .spec{margin:0;min-width:0}
+  .spec.h1{font-size:clamp(2.55rem,5.2vw,4.35rem);line-height:1.06;letter-spacing:-.045em;font-weight:800}
+  .spec.h1 .mk{color:var(--teal);position:relative;white-space:nowrap}
+  .spec.h1 .mk::after{
+    content:"";position:absolute;left:-2px;right:-2px;bottom:4px;height:10px;
+    background:rgba(217,85,47,.22);z-index:-1;transform:rotate(-1.2deg);
+  }
+  .spec.h2{font-size:clamp(1.8rem,3vw,2.55rem);line-height:1.15;letter-spacing:-.035em;font-weight:800}
+  .spec.h3{font-size:18px;line-height:1.7;letter-spacing:-.01em;font-weight:700;margin:0}
+  .spec.lede{font-size:17.5px;line-height:1.7;color:var(--ink-2)}
+  .spec.body{font-size:16px;line-height:1.7}
+  .spec.small{font-size:13.8px;line-height:1.7;color:var(--muted)}
+  .spec.mono{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--orange-2);text-transform:uppercase}
+  .spec.price{font-family:var(--mono);font-size:13px}
+  .spec.price b{font-size:18px;color:var(--orange-2)}
+  .spec.amount{font-family:var(--mono);font-size:30px;font-weight:700;letter-spacing:-.03em}
+  .spec.amount small{font-size:12px;font-weight:400;opacity:.6;letter-spacing:0}
+  .spec.cap{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+
+  /* ---------- buttons ---------- */
+  .btnrow{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;cursor:pointer;
+    padding:13px 20px;border-radius:10px;font-weight:700;font-size:14.5px;
+    border:1px solid transparent;transition:.2s;font-family:var(--sans);
+  }
+  .btn svg{width:16px;height:16px}
+  .btn-primary{background:var(--orange-cta);color:#fff;box-shadow:var(--hard)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--orange-2)}
+  .btn-ghost{border-color:var(--line-2);background:color-mix(in srgb,var(--card) 55%,transparent);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--ink);background:var(--card)}
+  .btn-disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
+  .btn.on-dark{color:#e9eef2;border-color:rgba(255,255,255,.22);background:transparent}
+  .btn.on-dark:hover{background:rgba(255,255,255,.08);border-color:#fff}
+  .btn-primary.on-dark{background:var(--orange-cta);border:0;color:#fff;box-shadow:0 5px 0 #8f341a}
+  .btn-spec{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:10px}
+
+  /* ---------- specimen cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
+  .specimen{
+    border:1px solid var(--line);border-radius:12px;background:var(--card);
+    padding:18px;min-width:0;
+  }
+  .specimen > .cap{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:14px;display:flex;justify-content:space-between;gap:10px;
+  }
+  .specimen > .cap em{font-style:normal;color:var(--teal);text-transform:none;letter-spacing:0}
+
+  .status{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--line-2);background:color-mix(in srgb,var(--card) 60%,transparent);
+    border-radius:999px;padding:5px 12px;font-size:12px;color:var(--ink-2);
+  }
+  .status i{width:7px;height:7px;border-radius:50%;background:var(--teal-2);box-shadow:0 0 0 4px rgba(14,133,115,.13);animation:pulse 2.2s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(14,133,115,0)}}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 20px;display:flex;flex-direction:column;position:relative;overflow:hidden;
+    transition:.25s;
+  }
+  .card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--line);transition:.25s}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--s1);border-color:var(--line-2)}
+  .card:hover::before{background:var(--teal)}
+  .card .ico{width:36px;height:36px;border-radius:10px;background:rgba(11,107,92,.09);display:grid;place-items:center;margin-bottom:14px;color:var(--teal)}
+  [data-theme="dark"] .card .ico{background:rgba(125,211,196,.12)}
+  .card h3{font-size:17px;margin:0 0 6px;letter-spacing:-.01em}
+  .card p{margin:0 0 12px;color:var(--muted);font-size:13.5px;flex:1}
+  .card ul{margin:0 0 14px;padding:0;list-style:none;font-size:12.5px;color:var(--ink-2)}
+  .card li{padding-left:16px;position:relative;margin:4px 0}
+  .card li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:1px;background:var(--teal)}
+  .card .price{font-family:var(--mono);font-size:12px;border-top:1px dashed var(--line);padding-top:11px}
+  .card .price b{color:var(--orange-2);font-size:17px}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stats div{padding:12px 16px;border-left:1px solid var(--line)}
+  .stats div:first-child{border-left:0;padding-left:0}
+  .stats b{display:block;font-family:var(--mono);font-size:24px;line-height:1.2}
+  .stats span{font-size:11.5px;color:var(--muted)}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+  .step{padding:20px 16px 0;border-left:1px solid var(--line);position:relative}
+  .step:first-child{border-left:0;padding-left:0}
+  .step .n{font-family:var(--mono);font-size:11px;color:var(--orange-2);letter-spacing:.12em}
+  .step h4{font-size:14px;margin:8px 0 4px}
+  .step p{font-size:12px;color:var(--muted);margin:0}
+  .step::after{content:"";position:absolute;left:16px;top:0;width:24px;height:3px;background:var(--teal)}
+  .step:first-child::after{left:0}
+
+  .textlink{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(11,107,92,.35);padding-bottom:2px}
+  .textlink:hover{color:var(--orange-2);border-color:var(--orange-2)}
+  [data-theme="dark"] .textlink{border-color:rgba(125,211,196,.4)}
+
+  .faq{border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{cursor:pointer;list-style:none;padding:13px 24px 13px 0;position:relative;font-weight:650;font-size:13.5px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";position:absolute;right:0;top:10px;font-family:var(--mono);font-size:19px;color:var(--teal);transition:.2s}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{margin:0 0 14px;color:var(--muted);font-size:12.5px;max-width:54em}
+
+  .req{list-style:none;margin:0;padding:0;font-size:12.5px}
+  .req li{padding:6px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+  .req li span{font-family:var(--mono);font-size:10.5px;color:var(--teal);min-width:18px}
+
+  /* ---------- dark band ---------- */
+  .dark-band{--orange-2:#e8835f;background:var(--dark);color:#e9eef2;border-radius:16px;padding:34px;margin-top:6px}
+  [data-theme="dark"] .dark-band{border:1px solid var(--line-2);background:#111c25}
+  .dark-band .eyebrow{color:#7dd3c4}
+  .dark-band .eyebrow::before{background:#7dd3c4}
+  .dark-band h3{margin:8px 0 10px;font-size:20px;letter-spacing:-.02em;color:#fff}
+  .dark-band p{color:#a9b8c3;font-size:13px;margin:0 0 18px}
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:stretch}
+  .tier{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.035);border-radius:12px;padding:18px;display:flex;flex-direction:column}
+  .tier.feature{--orange-2:#b23f1e;background:#fffdf7;color:#12171c;border-color:#fffdf7;transform:translateY(-4px);box-shadow:0 24px 50px rgba(0,0,0,.22)}
+  .tier .tag{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#8ea1ae;text-transform:uppercase}
+  .tier.feature .tag{color:var(--orange-2)}
+  .tier h4{font-size:15px;margin:6px 0 2px}
+  .tier .amount{font-family:var(--mono);font-size:26px;font-weight:700;letter-spacing:-.03em;margin:4px 0}
+  .tier .amount small{font-size:11px;font-weight:400;opacity:.6;letter-spacing:0}
+  .tier ul{list-style:none;margin:0 0 14px;padding:0;font-size:12px;flex:1}
+  .tier li{padding:5px 0 5px 16px;position:relative;border-bottom:1px solid rgba(255,255,255,.07)}
+  .tier.feature li{border-color:#d8d0c0}
+  .tier li::before{content:"";position:absolute;left:0;top:1em;width:6px;height:6px;border-radius:50%;background:var(--teal-2)}
+  .tier.feature li::before{background:#d9552f}
+  .fineprint{font-family:var(--mono);font-size:11px;color:#8ea1ae;margin-top:14px}
+  .demos-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+
+  /* ---------- spacing / radius / shadows ---------- */
+  .scale{border-top:1px solid var(--line)}
+  .scale div{display:grid;grid-template-columns:70px 1fr 80px;gap:16px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+  .scale code{font-size:11px;color:var(--muted)}
+  .scale .bar{height:8px;border-radius:4px;background:var(--teal);opacity:.75;max-width:100%}
+  .scale em{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--muted);text-align:right}
+
+  .radii{display:flex;flex-wrap:wrap;gap:14px}
+  .radii div{text-align:center;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+  .radii s{display:block;width:74px;height:56px;background:var(--card);border:1px solid var(--line-2);text-decoration:none;margin-bottom:6px}
+
+  .shadows{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .shadows div{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:18px 14px;font-family:var(--mono);font-size:10.5px;color:var(--muted);
+  }
+  .shadows b{display:block;color:var(--ink);font-size:11.5px;margin-bottom:4px}
+  .shadows .l0{box-shadow:none}
+  .shadows .l1{box-shadow:var(--s1)}
+  .shadows .l2{box-shadow:var(--s2)}
+  .shadows .l3{box-shadow:var(--s3)}
+  .shadows .l4{box-shadow:var(--s4)}
+  .shadows .lh{box-shadow:var(--hard);border-color:transparent;background:var(--orange-cta);color:#fff}
+
+  /* ---------- breakpoints ---------- */
+  .bps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .bp{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}
+  .bp .cap{font-family:var(--mono);font-size:10.5px;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:10px}
+  .wire{display:flex;flex-direction:column;gap:5px}
+  .wire .bar{height:7px;border-radius:3px;background:var(--line-2);opacity:.55}
+  .wire .row{display:flex;gap:5px}
+  .wire .row > i{display:block;height:26px;border-radius:3px;background:rgba(11,107,92,.16);flex:1}
+  [data-theme="dark"] .wire .row > i{background:rgba(125,211,196,.18)}
+  .bp p{font-size:11.5px;color:var(--muted);margin:10px 0 0;line-height:1.55}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:22px 0 30px}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);font-family:var(--mono)}
+  footer a{text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px}
+  footer a:hover{color:var(--teal);border-color:var(--teal)}
+
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);
+    background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:11.5px;
+    padding:8px 14px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s;z-index:99;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .status i{animation:none}
+    *{transition:none!important}
+  }
+
+  @media (max-width:900px){
+    .grid,.tiers,.shadows,.bps{grid-template-columns:1fr}
+    .cover-meta{grid-template-columns:1fr 1fr}
+    .cover-meta div:nth-child(3){border-left:0;padding-left:0}
+    .type-row{grid-template-columns:1fr;gap:6px}
+    .steps{grid-template-columns:1fr 1fr}
+    .step{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}
+    .step::after{left:0;top:-1px}
+    .topbar nav{display:none}
+  }
+  @media (max-width:560px){
+    .wrap{width:calc(100% - 30px)}
+    section{padding:48px 0}
+    .stats{grid-template-columns:1fr 1fr}
+    .stats div:nth-child(3){border-left:0;padding-left:0}
+    .steps{grid-template-columns:1fr}
+    .dark-band{padding:22px 18px}
+    .spec.h1{font-size:2.35rem}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="mark">M</span>
+    <b>视觉目录</b>
+    <nav>
+      <a href="#color">色板</a>
+      <a href="#type">字体</a>
+      <a href="#buttons">按钮</a>
+      <a href="#components">组件</a>
+      <a href="#space">间距</a>
+      <a href="#depth">阴影</a>
+      <a href="#breakpoints">断点</a>
+      <a href="#dark">夜间</a>
+    </nav>
+    <button class="themebtn" id="themeBtn" type="button">夜空模式</button>
+  </div>
+</header>
+
+<main>
+  <section class="cover">
+    <div class="wrap">
+      <div class="eyebrow">DESIGN.md · Visual Catalog</div>
+      <h1>这不是参考站，<br>是<em>这座站自己</em>的零件柜。</h1>
+      <p class="lede">
+        每个色块、字号、按钮状态都从 <code>index.html</code> 的实际 CSS 抄来，
+        和 <code>DESIGN.md</code> 一一对应。改站点前先看这里，改完两边一起改。
+      </p>
+      <div class="chips">
+        <span>14 个色彩 token</span>
+        <span>14 级字号</span>
+        <span>6 级阴影</span>
+        <span>2 个断点</span>
+        <span>0 个外链请求</span>
+      </div>
+      <div class="cover-meta">
+        <div><b>1120</b><span>容器最大宽度 px</span></div>
+        <div><b>48</b><span>网格线间距 px</span></div>
+        <div><b>78</b><span>区块上下留白 px</span></div>
+        <div><b>2</b><span>允许同时出现的强调色</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 色板 -->
+  <section id="color">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="num">01 — COLOR</div>
+          <h2>色板与角色</h2>
+        </div>
+        <p>青绿管结构（线、链接、勾选），朱红管钱和动作（价格、主按钮、编号）。两者不混用。</p>
+      </div>
+
+      <div class="sw-grid">
+        <div class="sw"><div class="sw-chip" style="background:#f5f1e8"></div><div class="sw-meta"><code>--paper</code><b>#F5F1E8</b><span>页面底色</span></div></div>
+        <div class="sw"><div class="sw-chip" style="background:#efe9dc"></div><div class="sw-meta"><code>--paper-2</code><b>#EFE9DC</b><span>下沉色带</span></div></div>
+        <div class="sw"><div class="sw-chip" style="background:#fffdf7"></div><div class="sw-meta"><code>--card</code><b>#FFFDF7</b><span>纸面卡片</span></div></div>
+        <div class="sw"><div class="sw-chip" style="background:#12171c"></div><div class="sw-meta"><code>--ink</code><b>#12171C</b><span>主文字 / 反色按钮</span><i class="aa">AA 16.0:1</i></div></div>
+        <div class="sw"><div class="sw-chip" style="background:#2a333b"></div><div class="sw-meta"><code>--ink-2</code><b>#2A333B</b><span>次级文字</span><i class="aa">AA 11.4:1</i></div></div>
+        <div class="sw"><div class="sw-chip" style="background:#5e6a72"></div><div class="sw-meta"><code>--muted</code><b>#5E6A72</b><span>注释、元信息</span><i class="aa">AA 4.9:1</i></div></div>
+        <div class="sw"><div class="sw-chip" style="background:#d8d0c0"></div><div class="sw-meta"><code>--line</code><b>#D8D0C0</b><span>发丝分隔线</span><i>非文字</i></div></div>
+        <div class="sw"><div class="sw-chip" style="background:#c8bfad"></div><div class="sw-meta"><code>--line-2</code><b>#C8BFAD</b><span>强调边框</span><i>非文字</i></div></div>
+        <div class="sw"><div class="sw-chip" style="background:#0b6b5c"></div><div class="sw-meta"><code>--teal</code><b>#0B6B5C</b><span>结构强调</span><i class="aa">AA 5.7:1</i></div></div>
+        <div class="sw"><div class="sw-chip" style="background:#0e8573"></div><div class="sw-meta"><code>--teal-2</code><b>#0E8573</b><span>状态点 / 圆点</span><i>仅装饰</i></div></div>
+        <div class="sw"><div class="sw-chip" style="background:#d9552f"></div><div class="sw-meta"><code>--orange</code><b>#D9552F</b><span>仅大字 / 装饰</span><i>3.5:1 · 24px+ 才可用</i></div></div>
+        <div class="sw"><div class="sw-chip" style="background:#b23f1e"></div><div class="sw-meta"><code>--orange-2</code><b>#B23F1E</b><span>橙色小字 · 投影</span><i class="aa">AA 4.8–5.7:1</i></div></div>
+        <div class="sw"><div class="sw-chip" style="background:#c24a26"></div><div class="sw-meta"><code>--orange-cta</code><b>#C24A26</b><span>主按钮底色</span><i class="aa">白字 4.88:1</i></div></div>
+        <div class="sw"><div class="sw-chip" style="background:#101820"></div><div class="sw-meta"><code>--dark</code><b>#101820</b><span>夜间区块 / 标志底</span><i>仅反白使用</i></div></div>
+      </div>
+
+      <div class="rule"></div>
+      <div class="eyebrow" style="margin-bottom:12px">透明度配方</div>
+      <div class="alpha">
+        <div><s style="background:rgba(11,107,92,.09)"></s>teal 9% · 图标底</div>
+        <div><s style="background:rgba(11,107,92,.13)"></s>teal 13% · 光晕</div>
+        <div><s style="background:rgba(11,107,92,.35)"></s>teal 35% · 链接下划线</div>
+        <div><s style="background:rgba(217,85,47,.22)"></s>orange 22% · 马克笔</div>
+        <div><s style="background:rgba(18,23,28,.035)"></s>ink 3.5% · 网格线</div>
+        <div><s style="background:rgba(255,255,255,.13)"></s>white 13% · 夜间边框</div>
+      </div>
+      <p class="note" style="margin-top:14px">以上透明度是仅有的六种配方，不要新增第 7 种灰。</p>
+    </div>
+  </section>
+
+  <!-- 02 字体 -->
+  <section id="type">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="num">02 — TYPOGRAPHY</div>
+          <h2>字号阶梯</h2>
+        </div>
+        <p>无网络字体：正文走系统黑体，标签/数字/价格走等宽。等宽是语气，不是正文。</p>
+      </div>
+
+      <div class="type">
+        <div class="type-row">
+          <div class="tl"><b>H1</b>clamp 40.8–69.6px<br>800 / 1.06 / −0.045em</div>
+          <p class="spec h1">把重复的检查，<br>变成一条<br><span class="mk">自动提醒。</span></p>
+        </div>
+        <div class="type-row">
+          <div class="tl"><b>H2</b>clamp 28.8–40.8px<br>800 / 1.15 / −0.035em</div>
+          <p class="spec h2">三个小服务，解决具体的重复劳动</p>
+        </div>
+        <div class="type-row">
+          <div class="tl"><b>H3 · 卡片</b>18px<br>700 / 1.7 / −0.01em</div>
+          <p class="spec h3">监控告警</p>
+        </div>
+        <div class="type-row">
+          <div class="tl"><b>Lede</b>17.5px<br>400 / 1.7 / max 32em</div>
+          <p class="spec lede">价格、库存、竞品上新、Excel 日报——用配置驱动的小工具替你盯着。</p>
+        </div>
+        <div class="type-row">
+          <div class="tl"><b>Body</b>16px<br>400 / 1.7</div>
+          <p class="spec body">只做公开可访问的页面/接口，不做登录后数据。</p>
+        </div>
+        <div class="type-row">
+          <div class="tl"><b>Card body</b>13.8px<br>400 / 1.7</div>
+          <p class="spec small">每 5–10 分钟检查一次，变化后发邮件或 Webhook。</p>
+        </div>
+        <div class="type-row">
+          <div class="tl"><b>Eyebrow</b>11.5px mono<br>700 / 0.16em 大写</div>
+          <p class="spec"><span class="eyebrow">Python · 数据采集 · 自动化</span></p>
+        </div>
+        <div class="type-row">
+          <div class="tl"><b>区块编号</b>12px mono<br>0.12em · 朱红</div>
+          <p class="spec mono">01 — SERVICES</p>
+        </div>
+        <div class="type-row">
+          <div class="tl"><b>价格</b>13px mono + 18px 粗<br>单位不放大</div>
+          <p class="spec price">¥<b>399</b> 起 / 单站</p>
+        </div>
+        <div class="type-row">
+          <div class="tl"><b>价格档位</b>30px mono<br>700 / −0.03em</div>
+          <p class="spec amount">¥899<small> 起</small></p>
+        </div>
+        <div class="type-row">
+          <div class="tl"><b>说明文字</b>11.5–12px mono<br>400 / muted</div>
+          <p class="spec cap">python demo/run_demo.py · 离线可复现</p>
+        </div>
+      </div>
+      <p class="note" style="margin-top:14px">中文正文不加字距；断行靠 &lt;br&gt; 控制，不靠容器宽度。</p>
+    </div>
+  </section>
+
+  <!-- 03 按钮 -->
+  <section id="buttons">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="num">03 — BUTTONS</div>
+          <h2>按钮与状态</h2>
+        </div>
+        <p>主按钮的硬投影是印刷套色，不是高度；悬停只抬起 2px，投影同步加长 2px。</p>
+      </div>
+
+      <div class="grid">
+        <div class="specimen">
+          <div class="cap"><span>Primary</span><em>唯一允许硬投影的按钮</em></div>
+          <a class="btn btn-primary" href="index.html#contact">说说你的需求
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <div class="btn-spec">bg #C24A26 · shadow 0 5px 0 #B23F1E · 圆角 10 · 高 ≈46</div>
+        </div>
+        <div class="specimen">
+          <div class="cap"><span>Ghost</span><em>次动作</em></div>
+          <a class="btn btn-ghost" href="index.html#pricing">先看价格</a>
+          <div class="btn-spec">border 1px #C8BFAD · 填充纸色 55% · 悬停转实底</div>
+        </div>
+        <div class="specimen">
+          <div class="cap"><span>Primary on dark</span><em>夜间区块内</em></div>
+          <div style="background:var(--dark);padding:16px;border-radius:10px">
+            <a class="btn btn-primary on-dark" href="#dark">发邮件说需求</a>
+          </div>
+          <div class="btn-spec">阴影换成 #8F341A，避免在深底上发灰</div>
+        </div>
+        <div class="specimen">
+          <div class="cap"><span>Ghost on dark</span><em>夜间次要动作</em></div>
+          <div style="background:var(--dark);padding:16px;border-radius:10px">
+            <a class="btn on-dark" href="#dark">先看源码</a>
+          </div>
+          <div class="btn-spec">border rgba(255,255,255,.22) · 文字 #E9EEF2</div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:14px">本页没有禁用态。需要「不可用」时改文案，不要造第四个按钮样式。</p>
+    </div>
+  </section>
+
+  <!-- 04 组件 -->
+  <section id="components">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="num">04 — COMPONENTS</div>
+          <h2>组件标本</h2>
+        </div>
+        <p>左边是实物，右边是规格。悬停卡片看顶线变色，点开 FAQ 看 +/− 切换。</p>
+      </div>
+
+      <div class="grid">
+        <div class="specimen">
+          <div class="cap"><span>Status pill</span><em>每页仅一处</em></div>
+          <div class="status"><i></i> 可接单 · 远程交付</div>
+          <div class="btn-spec">7px 点 + 2.2s 光晕脉冲；≤560px 不缩小</div>
+        </div>
+
+        <div class="specimen">
+          <div class="cap"><span>Service card</span><em>顶线 3px，hover 转青</em></div>
+          <article class="card">
+            <div class="ico" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg>
+            </div>
+            <h3>监控告警</h3>
+            <p>价格、库存、竞品上新、公告关键词。每 5–10 分钟检查一次。</p>
+            <ul><li>涨跌幅 / 阈值 / 新条目</li><li>SQLite 去重</li></ul>
+            <div class="price">¥<b>399</b> 起 / 单站</div>
+          </article>
+        </div>
+
+        <div class="specimen">
+          <div class="cap"><span>Stats band</span><em>用竖线分隔，不用 gap</em></div>
+          <div class="stats">
+            <div><b>20</b><span>单元测试</span></div>
+            <div><b>6</b><span>规则类型</span></div>
+            <div><b>4</b><span>通知通道</span></div>
+            <div><b>7</b><span>天交付维护</span></div>
+          </div>
+        </div>
+
+        <div class="specimen">
+          <div class="cap"><span>Process step</span><em>顶部 3px 青条压在分隔线上</em></div>
+          <div class="steps" style="grid-template-columns:1fr 1fr">
+            <div class="step"><div class="n">STEP 01</div><h4>说清 4 件事</h4><p>目标网址、字段、触发条件、通知方式。</p></div>
+            <div class="step"><div class="n">STEP 02</div><h4>先验证可行性</h4><p>公开页面先跑一次，确认字段稳定。</p></div>
+          </div>
+        </div>
+
+        <div class="specimen">
+          <div class="cap"><span>Text link</span><em>下划线 35% 青，hover 转朱红</em></div>
+          <a class="textlink" href="#color">看源码与完整案例
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+          <div class="btn-spec">13.5px / 700 / 下划线 1px</div>
+        </div>
+
+        <div class="specimen">
+          <div class="cap"><span>Requirement list</span><em>夜间区块里的四问</em></div>
+          <ul class="req">
+            <li><span>01</span>目标网址（公开页面/接口）</li>
+            <li><span>02</span>想监控或处理的字段</li>
+            <li><span>03</span>变化后通知到哪</li>
+            <li><span>04</span>多久跑一次 / 什么时候要</li>
+          </ul>
+        </div>
+
+        <div class="specimen" style="grid-column:1/-1">
+          <div class="cap"><span>FAQ · details</span><em>原生 details，无脚本</em></div>
+          <div class="faq">
+            <details open>
+              <summary>能监控登录后的页面吗？</summary>
+              <p>不能。只做公开可访问的页面/接口。登录后数据涉及账号授权和个人信息，请从后台导出后发我做清洗/报表。</p>
+            </details>
+            <details>
+              <summary>网站改版了怎么办？</summary>
+              <p>交付后 7 天内，因目标站改版导致选择器失效，免费修 1 次。</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 间距 -->
+  <section id="space">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="num">05 — SPACE</div>
+          <h2>间距与圆角</h2>
+        </div>
+        <p>只用这一列数值。出现 13/15/19/23 说明有人手抖了。</p>
+      </div>
+
+      <div class="scale">
+        <div><code>4</code><div class="bar" style="width:4px"></div><em>4px</em></div>
+        <div><code>8</code><div class="bar" style="width:8px"></div><em>8px</em></div>
+        <div><code>12</code><div class="bar" style="width:12px"></div><em>12px</em></div>
+        <div><code>16</code><div class="bar" style="width:16px"></div><em>16px</em></div>
+        <div><code>18</code><div class="bar" style="width:18px"></div><em>18px</em></div>
+        <div><code>24</code><div class="bar" style="width:24px"></div><em>24px</em></div>
+        <div><code>34</code><div class="bar" style="width:34px"></div><em>34px</em></div>
+        <div><code>48</code><div class="bar" style="width:48px"></div><em>48px</em></div>
+        <div><code>56</code><div class="bar" style="width:56px"></div><em>56px</em></div>
+        <div><code>78</code><div class="bar" style="width:78px"></div><em>78px</em></div>
+      </div>
+
+      <div class="radii" style="margin-top:26px">
+        <div><s style="border-radius:8px"></s>8 · 标志</div>
+        <div><s style="border-radius:10px"></s>10 · 按钮/图标</div>
+        <div><s style="border-radius:14px"></s>14 · 卡片</div>
+        <div><s style="border-radius:18px"></s>18 · 大面板</div>
+        <div><s style="border-radius:999px;height:40px;width:96px"></s>999 · 胶囊</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 阴影 -->
+  <section id="depth">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="num">06 — DEPTH</div>
+          <h2>层次与投影</h2>
+        </div>
+        <p>阴影偏暖（墨色 18,23,28），只有夜间区块允许纯黑。硬投影是装饰，永不模糊。</p>
+      </div>
+
+      <div class="shadows">
+        <div class="l0"><b>L0 纸面</b>1px 边框，无投影</div>
+        <div class="l1"><b>L1 悬停卡片</b>0 10px 24px · 12%</div>
+        <div class="l2"><b>L2 案例截图</b>0 20px 44px · 9%</div>
+        <div class="l3"><b>L3 首屏截图</b>0 28px 60px · 22%</div>
+        <div class="l4"><b>L4 主推价格档</b>0 24px 50px · 22%</div>
+        <div class="lh"><b>装饰 · 硬投影</b>0 5px 0 #B23F1E</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 断点 -->
+  <section id="breakpoints">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="num">07 — BREAKPOINTS</div>
+          <h2>两档断点</h2>
+        </div>
+        <p>只有 900 和 560。别加 768、1024——多一档就多一套没人维护的状态。</p>
+      </div>
+
+      <div class="bps">
+        <div class="bp">
+          <div class="cap"><span>≥ 900</span><span>1280 基准</span></div>
+          <div class="wire">
+            <div class="bar" style="width:34%"></div>
+            <div class="row"><i style="flex:1.05;height:46px"></i><i style="flex:.95;height:46px"></i></div>
+            <div class="row"><i style="height:12px"></i><i style="height:12px"></i><i style="height:12px"></i><i style="height:12px"></i></div>
+            <div class="row"><i style="height:30px"></i><i style="height:30px"></i><i style="height:30px"></i></div>
+          </div>
+          <p>双栏 1.05/0.95；卡片三列；统计四格；导航全展开。</p>
+        </div>
+        <div class="bp">
+          <div class="cap"><span>≤ 900</span><span>平板</span></div>
+          <div class="wire">
+            <div class="bar" style="width:44%"></div>
+            <div class="row"><i style="height:40px"></i></div>
+            <div class="row"><i style="height:12px"></i><i style="height:12px"></i></div>
+            <div class="row"><i style="height:30px"></i></div>
+            <div class="row"><i style="height:30px"></i></div>
+          </div>
+          <p>单栏、截图提到文案上方；卡片与价格单列；流程两列；统计 2×2；导航文字链隐藏。</p>
+        </div>
+        <div class="bp">
+          <div class="cap"><span>≤ 560</span><span>手机</span></div>
+          <div class="wire">
+            <div class="bar" style="width:58%"></div>
+            <div class="row"><i style="height:34px"></i></div>
+            <div class="row"><i style="height:10px"></i></div>
+            <div class="row"><i style="height:26px"></i></div>
+            <div class="row"><i style="height:10px"></i><i style="height:10px"></i></div>
+          </div>
+          <p>边距 15px；H1 固定 2.35rem；截图去倾斜；流程单列；导航只剩标志。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 夜间 -->
+  <section id="dark">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="num">08 — DARK SURFACES</div>
+          <h2>夜间区块</h2>
+        </div>
+        <p>页面不整体换肤：只在价格和联系区用深色面板，靠「纸 vs 夜」的跳变分段。</p>
+      </div>
+
+      <div class="dark-band">
+        <div class="eyebrow">PRICING</div>
+        <h3>按范围报价，不按「感觉」</h3>
+        <p>下面是起步价。数据源更多、规则更复杂、要长期运行，会在此基础上加。</p>
+
+        <div class="tiers">
+          <div class="tier">
+            <div class="tag">Starter</div>
+            <h4>单站监控</h4>
+            <div class="amount">¥399<small> 起</small></div>
+            <ul><li>1 个公开数据源</li><li>1 条规则</li><li>7 天维护</li></ul>
+            <a class="btn on-dark" href="index.html#contact" style="font-size:12.5px;padding:10px 14px;justify-content:center">问这个</a>
+          </div>
+          <div class="tier feature">
+            <div class="tag">Most chosen</div>
+            <h4>多站套餐</h4>
+            <div class="amount">¥899<small> 起</small></div>
+            <ul><li>最多 5 个监控项</li><li>邮件 + Webhook</li><li>7 天维护</li></ul>
+            <a class="btn btn-primary" href="index.html#contact" style="font-size:12.5px;padding:10px 14px;justify-content:center">说说需求</a>
+          </div>
+          <div class="tier">
+            <div class="tag">Retainer</div>
+            <h4>月度维护</h4>
+            <div class="amount">¥99<small> /月起</small></div>
+            <ul><li>每月 1 次规则调整</li><li>改版适配</li><li>故障排查</li></ul>
+            <a class="btn on-dark" href="index.html#contact" style="font-size:12.5px;padding:10px 14px;justify-content:center">问维护</a>
+          </div>
+        </div>
+
+        <div class="demos-row">
+          <span class="note" style="color:#8ea1ae">夜间文字：正文 #A9B8C3 · 元信息 #8EA1AE · 强调 #7DD3C4</span>
+        </div>
+        <div class="fineprint">* 不含登录后数据、验证码、付费墙、隐私数据。</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>DESIGN.md catalog · 与 index.html 同步 · 2026</div>
+    <div><a href="index.html">返回主页</a> · <a href="DESIGN.md">DESIGN.md</a></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">已复制</div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('themeBtn');
+    var toast = document.getElementById('toast');
+    var timer;
+
+    function sync() {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      btn.textContent = dark ? '纸张模式' : '夜空模式';
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+
+    btn.addEventListener('click', function () {
+      root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      sync();
+    });
+    sync();
+
+    function flash(msg) {
+      toast.textContent = msg;
+      toast.classList.add('on');
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove('on'); }, 1400);
+    }
+
+    // 点色块复制 hex，方便贴进 CSS
+    Array.prototype.forEach.call(document.querySelectorAll('.sw'), function (card) {
+      var hex = card.querySelector('b');
+      if (!hex) return;
+      card.style.cursor = 'pointer';
+      card.title = '点击复制 ' + hex.textContent;
+      card.addEventListener('click', function () {
+        var text = hex.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { flash('已复制 ' + text); },
+            function () { flash(text); });
+        } else {
+          flash(text);
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
